@@ -7,6 +7,9 @@ import { ASSETS_BASE_URL } from "./src/lib/assets";
 const assetsBase = ASSETS_BASE_URL;
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   // /resume.pdf stays on our own domain: the file is fetched from the bucket
   // behind the scenes, so the assets domain never shows in the address bar.
   async rewrites() {
