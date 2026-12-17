@@ -40,7 +40,7 @@ function formatProfileBullet(parts: ProfileBullet): string {
 export const PROFILE = {
   name: "Krish Bakshi",
   title: "Data Scientist · AI Engineer",
-  email: "work.krishb@gmail.com",
+  email: "krishrajeshbakshi@gmail.com",
   highlights: ["Vision", "AI agents", "Fine-tuning", "RL"],
   bullets: [
     [
@@ -81,7 +81,7 @@ export const PROFILE = {
     huggingface: "https://huggingface.co/KrishBakshi",
     linkedin: "https://linkedin.com/in/krish-bakshi-8b85b6314/",
     resume: "/resume.pdf",
-    mail: "mailto:work.krishb@gmail.com",
+    mail: "mailto:krishrajeshbakshi@gmail.com",
   },
 } as const;
 
