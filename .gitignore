@@ -43,3 +43,6 @@ next-env.d.ts
 
 # large assets live in R2; local copy of the bucket contents
 /assets-source/
+
+# Mew source sheets, concept art and the demo clip. Built sprites stay in public/sprites.
+/tmp/
