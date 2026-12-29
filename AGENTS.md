@@ -84,6 +84,7 @@ Videos, blog images and the resume live in a Cloudflare R2 bucket (`assets`) wit
 - Match existing component patterns; keep diffs focused.
 - External links in work experience markdown: `https://` opens in new tab (`WorkExperience.tsx`).
 - Every link that goes to another site (http/https) shows the small arrow from `src/components/ui/external-arrow.tsx` (`<ExternalArrow />`, test with `isExternalHref`): right after the link text, or at the end of a row or button. Internal links, `mailto:`, icon-only tiles (the tech stack grid) and the About intro on the home page (its links and the social links row) don't get one. Bare URLs in posts render as plain links (`LinkMention.tsx`), not badges.
+- Project page buttons (Model, Demo, Paper, Source) use `ProjectLinkButton`: the left icon names the destination (Hugging Face, GitHub, LinkedIn, website), the right arrow marks it as external. Don't use a generic outbound icon on the left, it repeats the arrow. `showIcon` / `showArrow` turn either off. The icon for a URL is picked in `src/lib/project-links.ts`.
 - Theme-aware banner: `BannerSection.tsx` (defer theme opacity until mount to avoid hydration mismatch).
 - Company/project copy: no em dashes in experience JSON unless user asks.
 - Only commit when the user explicitly asks.
