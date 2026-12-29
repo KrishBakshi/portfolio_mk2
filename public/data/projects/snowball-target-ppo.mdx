@@ -1,0 +1,52 @@
+---
+title: 'Snowball Target'
+slug: 'snowball-target-ppo'
+id: 5.08
+display: 'A bear that learns to aim and hit targets with snowballs in 200K steps'
+description: 'A PPO agent trained with Unity ML-Agents in the SnowballTarget environment, raising its mean training reward from 3.6 to about 25 over 200K steps.'
+videoPreview: 'https://huggingface.co/KrishBakshi/ppo-SnowballTarget/resolve/main/replay.mp4'
+link: 'https://huggingface.co/KrishBakshi/ppo-SnowballTarget'
+technologies:
+  - Python
+  - Unity ML-Agents
+  - PPO
+  - PyTorch
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+**SnowballTarget** puts a small bear in an arena and asks it to hit targets with snowballs. It has to learn to turn, line up a shot and time its throws.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | SnowballTarget (built with Unity ML-Agents) |
+| Algorithm | PPO |
+| Steps trained | 200,112 |
+| Network | 256 hidden units |
+| Batch size | 128 |
+| Learning rate | 3e-4 |
+
+## Result
+
+Mean training reward at saved checkpoints:
+
+| Steps | Mean reward |
+|---|---|
+| 49,936 | 12.55 |
+| 99,960 | 18.45 |
+| 149,984 | 25.18 |
+| 199,984 | 25.36 |
+| 200,112 | **25.36** |
+
+Most of the learning happened in the first 150K steps, then it levelled off.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/ppo-SnowballTarget)
+- [Replay video](https://huggingface.co/KrishBakshi/ppo-SnowballTarget/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

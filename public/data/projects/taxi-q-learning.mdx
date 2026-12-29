@@ -1,0 +1,43 @@
+---
+title: 'Taxi Q-Learning'
+slug: 'taxi-q-learning'
+id: 5.03
+display: 'A taxi that learns pickups and drop-offs from a lookup table, no neural net'
+description: 'A tabular Q-learning agent that solves Taxi-v3, picking up and dropping off passengers after 200,000 training episodes.'
+videoPreview: 'https://huggingface.co/KrishBakshi/q-Taxi-v3/resolve/main/replay.mp4'
+videoFit: 'contain'
+link: 'https://huggingface.co/KrishBakshi/q-Taxi-v3'
+technologies:
+  - Python
+  - Q-Learning
+  - NumPy
+  - Gymnasium
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+The taxi has to find a passenger, pick them up and drop them at the right stop in as few moves as possible. There is no neural network here. **Tabular Q-learning** stores a value for each action in each state and improves it with every move.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | Taxi-v3 |
+| Algorithm | Tabular Q-learning |
+| Training episodes | 200,000 |
+| Exploration | epsilon from 1.0 down to 0.05 |
+| Discount (gamma) | 0.95 |
+| Learning rate | 0.7 |
+
+## Result
+
+Mean reward is **7.53 ± 2.70**. Each move costs 1 point and a correct drop-off earns 20, so a positive score means short, correct trips.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/q-Taxi-v3)
+- [Replay video](https://huggingface.co/KrishBakshi/q-Taxi-v3/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

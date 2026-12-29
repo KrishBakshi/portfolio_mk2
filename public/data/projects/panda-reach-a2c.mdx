@@ -1,0 +1,44 @@
+---
+title: 'Panda Robot Arm Reach'
+slug: 'panda-reach-a2c'
+id: 5.07
+display: 'A simulated robot arm that learns to move its gripper to a target point'
+description: 'An A2C agent that controls a simulated Franka Panda arm to reach target positions in PandaReachDense-v3, trained with Stable-Baselines3.'
+videoPreview: 'https://huggingface.co/KrishBakshi/a2c-PandaReachDense-v3/resolve/main/replay.mp4'
+videoFit: 'contain'
+link: 'https://huggingface.co/KrishBakshi/a2c-PandaReachDense-v3'
+technologies:
+  - Python
+  - Stable-Baselines3
+  - A2C
+  - panda-gym
+  - PyTorch
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+A simulated **Franka Panda** arm has to bring its gripper to a target point that moves every episode. The policy reads the gripper state and the goal position, and outputs continuous movements. The reward is the negative distance to the target, so **closer to 0 is better**.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | PandaReachDense-v3 |
+| Algorithm | A2C (Stable-Baselines3) |
+| Steps in published checkpoint | 350,000 |
+| Rollout length | 5 steps |
+| Discount (gamma) | 0.99 |
+| Learning rate | 7e-4 |
+
+## Result
+
+The saved evaluation is **-1.31 ± 2.23** over 10 episodes. The spread is wider than the mean, so some episodes went clearly worse than others.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/a2c-PandaReachDense-v3)
+- [Replay video](https://huggingface.co/KrishBakshi/a2c-PandaReachDense-v3/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

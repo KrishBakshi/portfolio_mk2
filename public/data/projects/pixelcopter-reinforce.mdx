@@ -1,0 +1,44 @@
+---
+title: 'Pixelcopter REINFORCE'
+slug: 'pixelcopter-reinforce'
+id: 5.05
+display: 'A helicopter that learns to thread a cave using plain policy gradients'
+description: 'A REINFORCE agent written in PyTorch that learns to fly through the Pixelcopter cave over 50,000 training episodes.'
+videoPreview: 'https://huggingface.co/KrishBakshi/reinforce-Pixelcopter-PLE-v0/resolve/main/replay.mp4'
+videoFit: 'contain'
+videoPixelated: true
+link: 'https://huggingface.co/KrishBakshi/reinforce-Pixelcopter-PLE-v0'
+technologies:
+  - Python
+  - PyTorch
+  - REINFORCE
+  - PyGame Learning Environment
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+**Pixelcopter** is a one-button game: thrust up or fall, and don't touch the cave or the blocks. It is trained with **REINFORCE**, the simplest policy gradient method, which only learns after an episode ends.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | Pixelcopter-PLE-v0 |
+| Algorithm | REINFORCE |
+| Training episodes | 50,000 |
+| Network | 64 hidden units |
+| Discount (gamma) | 0.99 |
+| Learning rate | 1e-4 |
+
+## Result
+
+Mean reward is **86.6 ± 81.4** over 10 episodes. The spread is almost as large as the mean: some flights go very far and others crash early, which is typical of the high variance in REINFORCE.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/reinforce-Pixelcopter-PLE-v0)
+- [Replay video](https://huggingface.co/KrishBakshi/reinforce-Pixelcopter-PLE-v0/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

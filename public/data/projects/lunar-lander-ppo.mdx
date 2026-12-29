@@ -1,0 +1,46 @@
+---
+title: 'Lunar Lander PPO'
+slug: 'lunar-lander-ppo'
+id: 5.02
+display: 'A lander that learns to touch down softly between two flags'
+description: 'A PPO agent trained with Stable-Baselines3 that lands in LunarLander-v3 with a mean reward of 232.9 over 10 evaluation episodes.'
+videoPreview: 'https://huggingface.co/KrishBakshi/ppo-lunar-lander-v3/resolve/main/replay.mp4'
+videoFit: 'contain'
+link: 'https://huggingface.co/KrishBakshi/ppo-lunar-lander-v3'
+github: 'https://github.com/KrishBakshi/rl-exp/tree/master/ppo/lunar_lander_v3'
+technologies:
+  - Python
+  - Stable-Baselines3
+  - PPO
+  - Gymnasium
+  - Weights & Biases
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+The agent fires a main engine and two side thrusters to bring a lander down gently between two flags. It is trained with **PPO** across 16 environments at once.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | LunarLander-v3 |
+| Algorithm | PPO (Stable-Baselines3) |
+| Steps in published checkpoint | 960,000 |
+| Parallel environments | 16 |
+| Rollout length | 2,048 steps |
+| Learning rate | 3e-4 |
+
+## Result
+
+Mean reward is **232.9 ± 30.4** over 10 deterministic episodes. 200 is the usual mark for a solved landing.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/ppo-lunar-lander-v3)
+- [Replay video](https://huggingface.co/KrishBakshi/ppo-lunar-lander-v3/blob/main/replay.mp4)
+- [Training and evaluation code](https://github.com/KrishBakshi/rl-exp/tree/master/ppo/lunar_lander_v3)
+- [All my reinforcement learning projects](/projects?domain=RL)

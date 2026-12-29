@@ -1,17 +1,15 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
-import { ExternalLink, FileText, Github } from "lucide-react";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/config/metadata";
 import { NotionRenderer } from "@/components/blog/NotionRenderer";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
-import { pageTitle } from "@/lib/utils";
+import { cn, pageTitle } from "@/lib/utils";
 
 import { PageDetailShell } from "@/components/PageDetailShell";
 import { BackButton } from "@/components/BackButton";
-import { Button } from "@/components/ui/button";
+import { ProjectLinkButton } from "@/components/projects/ProjectLinkButton";
 import {
   getPublishedProjects,
   getProjectBySlug,
@@ -21,7 +19,6 @@ import { PostShareMenu } from "@/components/blog/PostShareMenu";
 import { ViewCount } from "@/components/blog/ViewCount";
 import { LLMCopyButtonWithViewOptions } from "@/components/blog/PostActions";
 import { getProjectPrimaryLink } from "@/lib/project-links";
-import { ExternalArrow } from "@/components/ui/external-arrow";
 
 interface ProjectPageProps {
   params: Promise<{
@@ -105,31 +102,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
             <div className="mt-6 flex flex-wrap gap-2">
               {primaryLink ? (
-                <Button asChild variant="outline" className="min-h-10">
-                  <Link href={primaryLink.href} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="mr-2 size-4" />
-                    {primaryLink.label}
-                    <ExternalArrow className="ml-1.5" />
-                  </Link>
-                </Button>
+                <ProjectLinkButton href={primaryLink.href} label={primaryLink.label} icon={primaryLink.icon} />
               ) : null}
               {frontmatter.paper ? (
-                <Button asChild variant="outline" className="min-h-10">
-                  <Link href={frontmatter.paper} target="_blank" rel="noopener noreferrer">
-                    <FileText className="mr-2 size-4" />
-                    Paper
-                    <ExternalArrow className="ml-1.5" />
-                  </Link>
-                </Button>
+                <ProjectLinkButton href={frontmatter.paper} label="Paper" icon="paper" />
               ) : null}
               {frontmatter.github ? (
-                <Button asChild variant="outline" className="min-h-10">
-                  <Link href={frontmatter.github} target="_blank" rel="noopener noreferrer">
-                    <Github className="mr-2 size-4" />
-                    Source
-                    <ExternalArrow className="ml-1.5" />
-                  </Link>
-                </Button>
+                <ProjectLinkButton href={frontmatter.github} label="Source" icon="github" />
               ) : null}
             </div>
           </header>
@@ -145,7 +124,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 muted
                 playsInline
                 aria-label={`${frontmatter.title} project demo`}
-                className="h-full w-full object-cover"
+                className={cn(
+                  "h-full w-full",
+                  frontmatter.videoFit === "contain" ? "object-contain" : "object-cover",
+                  frontmatter.videoPixelated && "[image-rendering:pixelated]"
+                )}
               />
             ) : frontmatter.image ? (
               <Image

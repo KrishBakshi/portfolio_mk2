@@ -8,6 +8,10 @@ export interface ProjectFrontmatter {
     display?: string;
     image?: string;
     videoPreview?: string;
+    /** "contain" shows the whole frame with bars; use it for clips that aren't 16:9. Default "cover". */
+    videoFit?: "cover" | "contain";
+    /** Keep hard pixel edges when a tiny clip (e.g. 48x48) is scaled up. */
+    videoPixelated?: boolean;
     link: string;
     github?: string;
     /** Paper URL (e.g. arXiv abstract page); adds a "Paper" button on the project page. */

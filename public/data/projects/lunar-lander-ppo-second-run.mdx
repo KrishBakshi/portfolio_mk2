@@ -1,0 +1,43 @@
+---
+title: 'Lunar Lander PPO, Second Run'
+slug: 'lunar-lander-ppo-second-run'
+id: 5.01
+display: 'The same landing task with a different PPO setup and half the training'
+description: 'A second PPO run on LunarLander-v3 with one environment and 500K steps, scoring 114.1 on average: a useful comparison with the first run.'
+videoPreview: 'https://huggingface.co/KrishBakshi/ppo-LunarLander-v3-clean-rl/resolve/main/replay.mp4'
+videoFit: 'contain'
+link: 'https://huggingface.co/KrishBakshi/ppo-LunarLander-v3-clean-rl'
+technologies:
+  - Python
+  - PPO
+  - Gymnasium
+  - PyTorch
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+A second attempt at **LunarLander-v3** with a different PPO setup: a single environment, a longer reward horizon, an entropy bonus and about half the training steps. It is published on Hugging Face as `ppo-LunarLander-v3-clean-rl`.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | LunarLander-v3 |
+| Algorithm | PPO |
+| Steps trained | 500,000 |
+| Parallel environments | 1 |
+| Discount (gamma) | 0.999 |
+| Entropy bonus | 0.01 |
+
+## Result
+
+Mean reward is **114.1 ± 93.5** over 10 deterministic episodes, below the usual solved mark of 200. The replay shows a landing, but the wide spread means it doesn't land that well every time. The [first run](/projects/lunar-lander-ppo) scored **232.9 ± 30.4** with 16 environments and 960K steps.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/ppo-LunarLander-v3-clean-rl)
+- [Replay video](https://huggingface.co/KrishBakshi/ppo-LunarLander-v3-clean-rl/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

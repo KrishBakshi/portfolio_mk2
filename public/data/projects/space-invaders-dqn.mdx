@@ -1,0 +1,45 @@
+---
+title: 'Space Invaders DQN'
+slug: 'space-invaders-dqn'
+id: 5.06
+display: 'A Deep Q-Network that plays Atari Space Invaders from the screen alone'
+description: 'A DQN agent trained with Stable-Baselines3 to play Atari Space Invaders from stacked game frames, scoring 478.5 on average over 10 episodes.'
+videoPreview: 'https://huggingface.co/KrishBakshi/dqn-SpaceInvadersNoFrameskip-v4/resolve/main/replay.mp4'
+videoFit: 'contain'
+videoPixelated: true
+link: 'https://huggingface.co/KrishBakshi/dqn-SpaceInvadersNoFrameskip-v4'
+technologies:
+  - Python
+  - Stable-Baselines3
+  - Deep Q-Learning (DQN)
+  - Atari
+  - PyTorch
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+The agent plays **Atari Space Invaders** using only what is on the screen. Four 84x84 frames are stacked so a convolutional network can see motion, and a replay buffer lets it learn from past play.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | SpaceInvadersNoFrameskip-v4 |
+| Algorithm | DQN with a CNN policy (Stable-Baselines3) |
+| Steps in published checkpoint | 650,000 |
+| Replay buffer | 100,000 transitions |
+| Target network update | every 10,000 steps |
+| Learning rate | 1e-4 |
+
+## Result
+
+The published score is **478.5 ± 129.5** over 10 episodes with a non-deterministic policy. This is the best checkpoint, saved at 650K steps. The run went on to 1M steps, and its own final evaluation scored **371.0 ± 17.3**.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/dqn-SpaceInvadersNoFrameskip-v4)
+- [Replay video](https://huggingface.co/KrishBakshi/dqn-SpaceInvadersNoFrameskip-v4/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

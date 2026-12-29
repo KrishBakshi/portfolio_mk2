@@ -1,0 +1,43 @@
+---
+title: 'CartPole REINFORCE'
+slug: 'cartpole-reinforce'
+id: 5.04
+display: 'Balancing a pole with policy gradients, with a perfect score in every test'
+description: 'A REINFORCE agent written in PyTorch that solves CartPole-v1 with the maximum score of 500 in all 20 evaluation episodes.'
+videoPreview: 'https://huggingface.co/KrishBakshi/reinforce-CartPole-v1/resolve/main/replay.mp4'
+videoFit: 'contain'
+link: 'https://huggingface.co/KrishBakshi/reinforce-CartPole-v1'
+technologies:
+  - Python
+  - PyTorch
+  - REINFORCE
+  - Gymnasium
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+**CartPole** is the classic first control problem: push a cart left or right so the pole on it stays upright. A small policy network learns it with **REINFORCE**, with no value network.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | CartPole-v1 |
+| Algorithm | REINFORCE |
+| Training episodes | 2,000 |
+| Network | 128 hidden units |
+| Discount (gamma) | 0.99 |
+| Learning rate | 1e-3 |
+
+## Result
+
+**500 ± 0** over 20 evaluation episodes. 500 is the most CartPole-v1 allows, so the agent never dropped the pole.
+
+## Links
+
+- [Model and config on Hugging Face](https://huggingface.co/KrishBakshi/reinforce-CartPole-v1)
+- [Replay video](https://huggingface.co/KrishBakshi/reinforce-CartPole-v1/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)
