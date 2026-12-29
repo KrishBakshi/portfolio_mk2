@@ -1,0 +1,43 @@
+---
+title: 'SoccerTwos Self-Play'
+slug: 'soccertwos-poca'
+id: 5.11
+display: 'Two-a-side football agents that learned by playing copies of themselves'
+description: 'A multi-agent reinforcement learning experiment: MA-POCA agents trained through self-play in the Unity ML-Agents SoccerTwos environment for 12.4M steps.'
+videoPreview: 'https://huggingface.co/KrishBakshi/poca-SoccerTwos/resolve/main/replay.mp4'
+link: 'https://huggingface.co/KrishBakshi/poca-SoccerTwos'
+technologies:
+  - Python
+  - Unity ML-Agents
+  - MA-POCA
+  - Self-Play
+  - PyTorch
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+Two teams of two play football in Unity's **SoccerTwos** environment. Nobody scripts the tactics. The agents train with **MA-POCA**, which gives credit to a team as a whole, and with **self-play**, so the opponents are current and past versions of the same policy.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | SoccerTwos (Unity ML-Agents) |
+| Algorithm | MA-POCA with self-play |
+| Steps trained | 12,428,782 |
+| Network | 512 hidden units |
+| Batch size | 2,048 |
+| Learning rate | 3e-4 |
+
+## Result
+
+The self-play **ELO rose from 1,200 to 1,586**. That rating is measured only against other versions of the same agent, so it shows steady improvement, not a ranking against other people's agents. The run was configured for up to 50M steps and stopped at 12.4M.
+
+## Links
+
+- [Model, checkpoints and config on Hugging Face](https://huggingface.co/KrishBakshi/poca-SoccerTwos)
+- [Replay video](https://huggingface.co/KrishBakshi/poca-SoccerTwos/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

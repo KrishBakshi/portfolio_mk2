@@ -1,0 +1,45 @@
+---
+title: 'ViZDoom Health Gathering'
+slug: 'vizdoom-health-gathering'
+id: 5.10
+display: 'An agent that survives a Doom maze by finding health packs from raw pixels'
+description: 'An APPO agent with recurrent memory, trained with Sample Factory on 4M frames to survive the ViZDoom Health Gathering Supreme maze from first-person pixels.'
+videoPreview: 'https://huggingface.co/KrishBakshi/ppo_vizdoom_health_gathering_supreme/resolve/main/replay.mp4'
+videoFit: 'contain'
+videoPixelated: true
+link: 'https://huggingface.co/KrishBakshi/ppo_vizdoom_health_gathering_supreme'
+technologies:
+  - Python
+  - Sample Factory
+  - APPO
+  - ViZDoom
+  - PyTorch
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+The floor of this **Doom** maze drains health constantly, and the only way to stay alive is to keep finding health packs. The agent sees only the first-person view, so it needs vision to spot packs and memory to avoid circling the same corridor.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | doom_health_gathering_supreme (ViZDoom) |
+| Algorithm | APPO (asynchronous PPO), Sample Factory 2.0 |
+| Frames trained | 4,005,888 |
+| Memory | GRU, 512 units |
+| Parallelism | 8 workers, 4 environments each |
+| Learning rate | 1e-4 |
+
+## Result
+
+The published evaluation reward is **8.98 ± 2.11**. During training, the best running average reached **27.72**. The two numbers are far apart, so I quote the evaluation score as the result and treat the training figure as a peak.
+
+## Links
+
+- [Model, checkpoints and config on Hugging Face](https://huggingface.co/KrishBakshi/ppo_vizdoom_health_gathering_supreme)
+- [Replay video](https://huggingface.co/KrishBakshi/ppo_vizdoom_health_gathering_supreme/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

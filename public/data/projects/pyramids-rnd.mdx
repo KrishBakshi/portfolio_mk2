@@ -1,0 +1,43 @@
+---
+title: 'Pyramids with Curiosity'
+slug: 'pyramids-rnd'
+id: 5.09
+display: 'An agent rewarded for curiosity, so it keeps exploring until it finds the goal'
+description: 'A PPO agent with Random Network Distillation (RND) that learns the sparse-reward Unity ML-Agents Pyramids task in 1M steps.'
+videoPreview: 'https://huggingface.co/KrishBakshi/ppo-Pyramids/resolve/main/replay.mp4'
+link: 'https://huggingface.co/KrishBakshi/ppo-Pyramids'
+technologies:
+  - Python
+  - Unity ML-Agents
+  - PPO
+  - RND
+  - PyTorch
+domains:
+  - RL
+isWorking: true
+---
+
+## Overview
+
+In **Pyramids**, the agent has to press a switch, which spawns a pyramid, then knock that pyramid over to reach the gold brick on top. Reward arrives only at the very end, so random exploration rarely finds it. **Random Network Distillation (RND)** adds a small bonus for reaching unfamiliar states, which keeps the agent exploring.
+
+## Setup
+
+| | |
+|---|---|
+| Environment | Pyramids (Unity ML-Agents) |
+| Algorithm | PPO with an RND curiosity reward |
+| Steps trained | 1,000,007 |
+| Network | 512 hidden units |
+| RND strength | 0.01 |
+| Learning rate | 3e-4 |
+
+## Result
+
+Mean training reward at the final checkpoint was **1.69**.
+
+## Links
+
+- [Model, checkpoints and config on Hugging Face](https://huggingface.co/KrishBakshi/ppo-Pyramids)
+- [Replay video](https://huggingface.co/KrishBakshi/ppo-Pyramids/blob/main/replay.mp4)
+- [All my reinforcement learning projects](/projects?domain=RL)

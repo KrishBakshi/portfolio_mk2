@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/config/metadata";
 import { NotionRenderer } from "@/components/blog/NotionRenderer";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
-import { pageTitle } from "@/lib/utils";
+import { cn, pageTitle } from "@/lib/utils";
 
 import { PageDetailShell } from "@/components/PageDetailShell";
 import { BackButton } from "@/components/BackButton";
@@ -145,7 +145,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 muted
                 playsInline
                 aria-label={`${frontmatter.title} project demo`}
-                className="h-full w-full object-cover"
+                className={cn(
+                  "h-full w-full",
+                  frontmatter.videoFit === "contain" ? "object-contain" : "object-cover",
+                  frontmatter.videoPixelated && "[image-rendering:pixelated]"
+                )}
               />
             ) : frontmatter.image ? (
               <Image

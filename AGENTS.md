@@ -12,7 +12,7 @@ Next.js 16 App Router portfolio for **Krish Bakshi** (Data Scientist). Content i
 |---------|----------|--------|
 | Profile header & bullets | `src/lib/llms.ts` → `PROFILE` | Tagline, highlights, social links, banner paths |
 | Work experience | `public/data/work-experience.json` | Roles, descriptions (markdown), skills |
-| Projects | `public/data/projects/*.mdx` | Frontmatter: `title`, `slug`, `description`, `paper` (optional arXiv URL, adds a Paper button), `display` (one-line list overview, max 80 chars, build fails if longer), `domains`, `technologies`, `isWorking` |
+| Projects | `public/data/projects/*.mdx` | Frontmatter: `title`, `slug`, `description`, `paper` (optional arXiv URL, adds a Paper button), `display` (one-line list overview, max 80 chars, build fails if longer), `domains`, `technologies`, `isWorking`, `videoFit: contain` (optional, for clips that aren't 16:9), `videoPixelated` (optional, for tiny clips). Sorted by `id`, highest first; the RL experiments use 5.01 to 5.11 so they sit under Flappy Bird |
 | Blog posts | `public/data/blog/{slug}/{slug}.mdx` | Set `isPublished: true`; `display` = one-line hook for list cards (no question mark) (max 80 chars, build fails if longer) |
 | Tech stack | `public/data/skills.json` | Rendered on home page Stack section |
 | Research papers | `public/data/research.json` | `display` max 80 chars (build fails if longer); shown on home `/research` section and `/research` page |
@@ -63,7 +63,7 @@ Videos, blog images and the resume live in a Cloudflare R2 bucket (`assets`) wit
 
 - **Local copy:** `assets-source/` (git-ignored) mirrors the bucket layout: `demo-preview/`, `blogs/<slug>/`, `documents/`. Add or rename files there, then sync with `scripts/assets.sh copy assets-source assets:assets`.
 - **Base URL:** `ASSETS_BASE_URL` is required — set it in `.env` locally and in the deploy environment (Vercel Project Settings → Environment Variables). `src/lib/assets.ts` throws a clear build-time error if it's missing; the URL is never hard-coded in source.
-- **Videos:** frontmatter `videoPreview` stays `/assets/demo/preview/<name>.mp4`; it maps to `<base>/demo-preview/<name>.mp4`.
+- **Videos:** frontmatter `videoPreview` stays `/assets/demo/preview/<name>.mp4`; it maps to `<base>/demo-preview/<name>.mp4`. Full `https://` URLs are used as they are; the RL experiments play `replay.mp4` straight from their Hugging Face model repos.
 - **Blog images:** MDX and frontmatter keep `/data/blog/<slug>/<file>`; the loader maps them to `<base>/blogs/<slug>/<file>`. The `.mdx` files stay in the repo.
 - **Resume:** `/resume.pdf` stays the public link; `next.config.ts` rewrites it (no redirect) to `<base>/documents/resume.pdf`.
 - **Credentials:** `scripts/assets.sh` (rclone wrapper) needs `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` in `.env`. Never commit them; a local pre-commit hook blocks account endpoints and keys.
